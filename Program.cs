@@ -1,5 +1,6 @@
 ﻿using CounterStrike2GSI;
 using CounterStrike2GSI.EventMessages;
+using System.IO;
 
 namespace cs2_finisher_sounds
 {
@@ -9,6 +10,9 @@ namespace cs2_finisher_sounds
         static GameStateListener? listener;
         static void Main(string[] args)
         {
+            string soundpadDirectoryFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "soundpad");
+
+
             listener = new GameStateListener(3000);
             listener.PlayerGotKill += KillEvent;
             listener.RoundUpdated += RoundUpdatedEvent;
@@ -22,7 +26,7 @@ namespace cs2_finisher_sounds
 
             Console.WriteLine("GSI is listening!");
 
-            Console.WriteLine("Press ESC to quit");
+            Console.WriteLine("Press PGDN to quit");
             do
             {
                 while (!Console.KeyAvailable)
