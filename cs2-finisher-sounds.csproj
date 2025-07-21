@@ -12,4 +12,17 @@
     <PackageReference Include="CounterStrike2GSI" Version="1.0.3.8403" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="sound.pad">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="soundpad">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="soundpad.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>soundpad.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
 </Project>

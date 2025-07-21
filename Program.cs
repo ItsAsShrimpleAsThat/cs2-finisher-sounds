@@ -1,5 +1,6 @@
 ﻿using CounterStrike2GSI;
 using CounterStrike2GSI.EventMessages;
+using System.Diagnostics;
 using System.IO;
 
 namespace cs2_finisher_sounds
@@ -8,10 +9,37 @@ namespace cs2_finisher_sounds
     {
         static bool roundJustWon;
         static GameStateListener? listener;
+        static string soundpadDirectory = "";
+        static string soundIndex = "1";
+
+        static void Finisher()
+        {
+            ProcessStartInfo psi = new ProcessStartInfo();
+            psi.FileName = "cmd.exe";
+            psi.WorkingDirectory = soundpadDirectory;
+            psi.Arguments = "/C Soundpad -rc DoPlaySound(" + soundIndex + ")";
+            psi.RedirectStandardOutput = true;
+            psi.UseShellExecute = false;
+            psi.CreateNoWindow = true;
+
+            using (Process process = Process.Start(psi))
+            {
+                process.WaitForExit();
+            }
+        }
+
+
+
+
+
+
+
         static void Main(string[] args)
         {
-            string soundpadDirectoryFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "soundpad");
-
+            string soundpadDirectoryFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sound.pad");
+            string[] lines = File.ReadAllLines(soundpadDirectoryFile);
+            soundpadDirectory = lines[0];
+            soundIndex = lines[1];
 
             listener = new GameStateListener(3000);
             listener.PlayerGotKill += KillEvent;
@@ -42,6 +70,7 @@ namespace cs2_finisher_sounds
             if(roundJustWon)
             {
                 Console.WriteLine("Last kill of round was mine!");
+                Finisher();
             }
         }
 
