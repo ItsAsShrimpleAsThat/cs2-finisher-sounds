@@ -45,3 +45,5 @@ _ReSharper*/
 
 # Optional: uncomment if you don't want test results committed
 # TestResults/
+sound.pad
+**/sound.pad
